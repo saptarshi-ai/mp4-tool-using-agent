@@ -1,0 +1,117 @@
+MP4 Tool-Using Agent - output of Restart & Run All
+Notebook: AI-RAG_MP4_Notebook_Sengupta.ipynb
+
+===== cell [4] =====
+
+TASK: How many vacation days do I have, and what percent of the year is that?
+  [1] Thought     -> Nothing observed yet. Start with lookup(key='vacation_days').
+      Action      -> lookup(key='vacation_days')
+      Observation <- 20
+  [2] Thought     -> Last observation was '20'. Next I need calculate(expression='20 / 365 * 100').
+      Action      -> calculate(expression='20 / 365 * 100')
+      Observation <- 5.47945205479452
+  [3] Thought     -> Last observation was '5.47945205479452'. That's enough to answer.
+      ANSWER: You have 20 vacation days - about 5.5% of the year.
+
+TASK: What is the total headcount across HR and IT?
+  [1] Thought     -> Nothing observed yet. Start with lookup(key='hr_headcount').
+      Action      -> lookup(key='hr_headcount')
+      Observation <- 12
+  [2] Thought     -> Last observation was '12'. Next I need lookup(key='it_headcount').
+      Action      -> lookup(key='it_headcount')
+      Observation <- 8
+  [3] Thought     -> Last observation was '8'. Next I need calculate(expression='12 + 8').
+      Action      -> calculate(expression='12 + 8')
+      Observation <- 20
+  [4] Thought     -> Last observation was '20'. That's enough to answer.
+      ANSWER: Total headcount across HR and IT is 20.
+
+TASK: How do I set up the VPN?
+  [1] Thought     -> Nothing observed yet. Start with search_docs(query='vpn').
+      Action      -> search_docs(query='vpn')
+      Observation <- VPN: install the client from the portal and sign in with SSO.
+  [2] Thought     -> Last observation was 'VPN: install the client from the portal and sign in with SSO.'. That's enough to answer.
+      ANSWER: Install the VPN client from the portal and sign in with SSO.
+
+TASK: How many weeks is my vacation allowance?
+  [1] Thought     -> Nothing observed yet. Start with lookup(key='vacation_days').
+      Action      -> lookup(key='vacation_days')
+      Observation <- 20
+  [2] Thought     -> Last observation was '20'. Next I need convert_days_to_weeks(days='20').
+      Action      -> convert_days_to_weeks(days='20')
+      Observation <- 2.9 weeks
+  [3] Thought     -> Last observation was '2.9 weeks'. That's enough to answer.
+      ANSWER: 20 vacation days is about 2.9 weeks.
+
+TASK: What is 10 divided by 0?
+  [1] Thought     -> Nothing observed yet. Start with calculate(expression='10 / 0').
+      Action      -> calculate(expression='10 / 0')
+      Observation <- ERROR: ZeroDivisionError: division by zero
+  [2] Thought     -> The last tool call failed. Don't guess - stop and answer safely.
+      ANSWER: I hit a problem running a tool and can't complete that safely.
+===== cell [5] =====
+Provided tasks (5)
+------------------
+Task                                                                    | Tool sequence                                 | Calls | Errors | Completed
+How many vacation days do I have, and what percent of the year is that? | lookup -> calculate                           |     2 |      0 | True
+What is the total headcount across HR and IT?                           | lookup -> lookup -> calculate                 |     3 |      0 | True
+How do I set up the VPN?                                                | search_docs                                   |     1 |      0 | True
+How many weeks is my vacation allowance?                                | lookup -> convert_days_to_weeks               |     2 |      0 | True
+What is 10 divided by 0?                                                | calculate                                     |     1 |      1 | True
+
+Task completion rate : 5/5 = 100.0%
+Tool calls made      : 9
+Tool calls failed    : 1 (all caught and fed back as ERROR observations)
+Tool success rate    : 8/9 = 88.9%
+Tasks that recovered from a tool error: 1 (safe answer, not the requested result)
+Tasks actually answered: 4/5 = 80.0%
+===== cell [6] =====
+
+TASK: I spent $85 on a taxi for a client visit. Does this expense need a receipt, and how many days until I'm reimbursed?
+  [1] Thought     -> Nothing observed yet. Start with search_docs(query='expense').
+      Action      -> search_docs(query='expense')
+      Observation <- Expenses over $50 need a receipt; reimbursed within two weeks.
+  [2] Thought     -> Last observation was 'Expenses over $50 need a receipt; reimbursed within two weeks.'. Next I need check_threshold(amount=85.0, limit=50.0).
+      Action      -> check_threshold(amount=85.0, limit=50.0)
+      Observation <- 85.00 is over the 50.00 limit
+  [3] Thought     -> Last observation was '85.00 is over the 50.00 limit'. Next I need calculate(expression='2 * 7').
+      Action      -> calculate(expression='2 * 7')
+      Observation <- 14
+  [4] Thought     -> Last observation was '14'. That's enough to answer.
+      ANSWER: Yes - $85 is over the $50 limit, so keep the receipt. You should be reimbursed within 14 days.
+
+TASK: I spent $30 on team coffee. Does this expense need a receipt, and how many days until I'm reimbursed?
+  [1] Thought     -> Nothing observed yet. Start with search_docs(query='expense').
+      Action      -> search_docs(query='expense')
+      Observation <- Expenses over $50 need a receipt; reimbursed within two weeks.
+  [2] Thought     -> Last observation was 'Expenses over $50 need a receipt; reimbursed within two weeks.'. Next I need check_threshold(amount=30.0, limit=50.0).
+      Action      -> check_threshold(amount=30.0, limit=50.0)
+      Observation <- 30.00 is within the 50.00 limit
+  [3] Thought     -> Last observation was '30.00 is within the 50.00 limit'. Next I need calculate(expression='2 * 7').
+      Action      -> calculate(expression='2 * 7')
+      Observation <- 14
+  [4] Thought     -> Last observation was '14'. That's enough to answer.
+      ANSWER: No receipt needed - $30 is within the $50 limit. You should be reimbursed within 14 days.
+
+TASK: What is the finance headcount?
+  [1] Thought     -> Nothing observed yet. Start with lookup(key='finance_headcount').
+      Action      -> lookup(key='finance_headcount')
+      Observation <- ERROR: KeyError: no fact named 'finance_headcount' (known: hr_headcount, it_headcount, vacation_days)
+  [2] Thought     -> The last tool call failed. Don't guess - stop and answer safely.
+      ANSWER: I hit a problem running a tool and can't complete that safely.
+
+My tasks (3)
+------------
+Task                                                                                                                | Tool sequence                                 | Calls | Errors | Completed
+I spent $85 on a taxi for a client visit. Does this expense need a receipt, and how many days until I'm reimbursed? | search_docs -> check_threshold -> calculate   |     3 |      0 | True
+I spent $30 on team coffee. Does this expense need a receipt, and how many days until I'm reimbursed?               | search_docs -> check_threshold -> calculate   |     3 |      0 | True
+What is the finance headcount?                                                                                      | lookup                                        |     1 |      1 | True
+
+Task completion rate : 3/3 = 100.0%
+Tool calls made      : 7
+Tool calls failed    : 1 (all caught and fed back as ERROR observations)
+Tool success rate    : 6/7 = 85.7%
+Tasks that recovered from a tool error: 1 (safe answer, not the requested result)
+Tasks actually answered: 2/3 = 66.7%
+===== cell [7] =====
+All 47 checks passed.
